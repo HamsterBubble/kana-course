@@ -1,0 +1,52 @@
+# Local issue tracker scratch space
+.scratch/
+
+# Python (tool/)
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.Python
+
+# Secrets / environment
+.env
+.env.*
+*.pem
+key.properties
+**/*.keystore
+**/*.jks
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE / editors
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+*~
+
+# Flutter (app/)
+app/.dart_tool/
+app/build/
+app/.flutter-plugins-dependencies
+app/.pub-cache/
+app/.pub/
+app/**/doc/api/
+app/coverage/
+app/**/ios/Flutter/.last_build_id
+app/**/android/app/debug/
+app/**/android/app/profile/
+app/**/android/app/release/
+app/**/windows/flutter/ephemeral/
+app/**/windows/x64/
+app/**/windows/x86/
+app/**/.gradle/
+app/**/.cxx/
+app/**/local.properties
