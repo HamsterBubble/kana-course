@@ -8,6 +8,7 @@ import '../../domain/romaji_input.dart';
 import '../../domain/lesson.dart';
 import '../../lesson_runner/lesson_runner_state.dart';
 import '../../settings/app_settings.dart';
+import '../keyboard/primary_action_keyboard.dart';
 import 'check_screen.dart';
 import 'drill_screen.dart';
 import 'explanation_screen.dart';
@@ -67,9 +68,8 @@ class _LessonRunnerScreenState extends State<LessonRunnerScreen> {
       case LessonPhase.drill:
         return DrillScreen(
           drills: assembled.drills,
-          onAllComplete: () => setState(
-            () => _state = _state.advanceDrill(assembled.drills.length),
-          ),
+          onAllComplete: () =>
+              setState(() => _state = _state.finishDrills()),
         );
       case LessonPhase.check:
         return CheckScreen(
@@ -145,11 +145,13 @@ class KanaReviewScreen extends StatefulWidget {
 
 class _KanaReviewScreenState extends State<KanaReviewScreen> {
   final _controller = TextEditingController();
+  final _focusNode = FocusNode();
   var _answered = false;
 
   @override
   void dispose() {
     _controller.dispose();
+    _focusNode.dispose();
     super.dispose();
   }
 
@@ -164,39 +166,46 @@ class _KanaReviewScreenState extends State<KanaReviewScreen> {
     }
     final showRomaji = context.watch<AppSettings>().showRomaji;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('复习')),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text('输入下列假名的罗马音', style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 24),
-            Center(
-              child: Text(
-                kana.glyph,
-                style: Theme.of(context).textTheme.displayMedium,
+    return PrimaryActionKeyboard(
+      enabled: _answered,
+      onAction: _finish,
+      child: Scaffold(
+        appBar: AppBar(title: const Text('复习')),
+        body: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text('输入下列假名的罗马音', style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 24),
+              Center(
+                child: Text(
+                  kana.glyph,
+                  style: Theme.of(context).textTheme.displayMedium,
+                ),
               ),
-            ),
-            if (showRomaji && _answered)
-              Center(child: Text(kana.romaji)),
-            const SizedBox(height: 24),
-            TextField(
-              controller: _controller,
-              enabled: !_answered,
-              decoration: const InputDecoration(
-                labelText: '罗马音',
-                border: OutlineInputBorder(),
+              if (showRomaji && _answered)
+                Center(child: Text(kana.romaji)),
+              const SizedBox(height: 24),
+              TextField(
+                controller: _controller,
+                focusNode: _focusNode,
+                autofocus: true,
+                enabled: !_answered,
+                textInputAction: TextInputAction.done,
+                decoration: const InputDecoration(
+                  labelText: '罗马音（Enter 提交）',
+                  border: OutlineInputBorder(),
+                ),
+                onSubmitted: _submit,
               ),
-              onSubmitted: _submit,
-            ),
-            const Spacer(),
-            FilledButton(
-              onPressed: _answered ? _finish : () => _submit(_controller.text),
-              child: Text(_answered ? '继续' : '确认'),
-            ),
-          ],
+              const Spacer(),
+              FilledButton(
+                onPressed: _answered ? _finish : () => _submit(_controller.text),
+                child: Text(_answered ? '继续（Enter）' : '确认'),
+              ),
+            ],
+          ),
         ),
       ),
     );

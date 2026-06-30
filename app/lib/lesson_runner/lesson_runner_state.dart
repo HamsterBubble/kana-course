@@ -15,12 +15,9 @@ class LessonRunnerState {
   LessonRunnerState startDrills() =>
       const LessonRunnerState(phase: LessonPhase.drill, drillIndex: 0);
 
-  LessonRunnerState advanceDrill(int totalDrills) {
-    if (drillIndex + 1 >= totalDrills) {
-      return const LessonRunnerState(phase: LessonPhase.check);
-    }
-    return LessonRunnerState(phase: LessonPhase.drill, drillIndex: drillIndex + 1);
-  }
+  /// All in-screen drills finished — advance to the check phase.
+  LessonRunnerState finishDrills() =>
+      const LessonRunnerState(phase: LessonPhase.check);
 
   LessonRunnerState advanceCheck() =>
       const LessonRunnerState(phase: LessonPhase.complete);

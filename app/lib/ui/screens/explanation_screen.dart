@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../content/lesson_assembler.dart';
 import '../../settings/app_settings.dart';
+import '../keyboard/primary_action_keyboard.dart';
 import '../widgets/audio_line_button.dart';
 import 'package:provider/provider.dart';
 
@@ -20,9 +21,12 @@ class ExplanationScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final showRomaji = context.watch<AppSettings>().showRomaji;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('讲解')),
-      body: ListView(
+    return PrimaryActionKeyboard(
+      onAction: onStartDrills,
+      enabled: true,
+      child: Scaffold(
+        appBar: AppBar(title: const Text('讲解')),
+        body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
           for (final block in blocks) ...[
@@ -91,9 +95,10 @@ class ExplanationScreen extends StatelessWidget {
           FilledButton.icon(
             onPressed: onStartDrills,
             icon: const Icon(Icons.fitness_center),
-            label: const Text('开始练习'),
+            label: const Text('开始练习（Enter）'),
           ),
         ],
+        ),
       ),
     );
   }

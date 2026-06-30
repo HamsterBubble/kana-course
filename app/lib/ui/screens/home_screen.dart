@@ -7,6 +7,7 @@ import '../../domain/kana_progress.dart';
 import '../../domain/progress_gate.dart';
 import '../../domain/study_queue.dart';
 import '../../settings/app_settings.dart';
+import '../keyboard/primary_action_keyboard.dart';
 import '../theme/app_theme.dart';
 import '../widgets/kana_chart_widget.dart';
 import 'settings_screen.dart';
@@ -52,7 +53,10 @@ class _HomeScreenState extends State<HomeScreen>
     final total = progress.totalKanaCount;
     final pct = total > 0 ? (mastered / total * 100).round() : 0;
 
-    return Scaffold(
+    return PrimaryActionKeyboard(
+      enabled: queue.isNotEmpty,
+      onAction: () => _continue(context, queue),
+      child: Scaffold(
       appBar: AppBar(
         title: const Text('日语五十音'),
         actions: [
@@ -139,7 +143,7 @@ class _HomeScreenState extends State<HomeScreen>
                             FilledButton.icon(
                               onPressed: () => _continue(context, queue),
                               icon: const Icon(Icons.play_arrow_rounded),
-                              label: const Text('继续学习'),
+                              label: const Text('继续学习（Enter）'),
                             ),
                           ] else if (mastered >= total) ...[
                             const SizedBox(height: 16),
@@ -198,6 +202,7 @@ class _HomeScreenState extends State<HomeScreen>
             ),
           ),
         ],
+      ),
       ),
     );
   }
