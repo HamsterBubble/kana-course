@@ -1,25 +1,27 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
 import '../content/corpus.dart';
-import '../content/lesson_assembler.dart';
 import '../data/progress_record_codec.dart';
 import '../data/progress_store.dart';
 import '../data/progress_transfer.dart';
-import '../domain/kana_registry.dart';
-import '../domain/learning_path.dart';
-import '../domain/lesson.dart';
+import '../domain/kana.dart';
+import '../domain/kana_fsrs.dart';
+import '../domain/kana_row.dart';
+import '../domain/practice_item.dart';
 import '../domain/progress_record.dart';
-import '../domain/scheduled_review.dart';
-import '../domain/study_queue.dart';
+import '../domain/row_gate.dart';
+import '../domain/session_scheduler.dart';
+import '../domain/word_answer_judge.dart';
 
 class ProgressController extends ChangeNotifier {
   final ProgressStore _store;
-  final LearningPath _path;
-  final StudyQueueAssembler _queueAssembler;
-  final KanaReviewScheduler _reviewScheduler;
-  final LessonAssembler _lessonAssembler;
+  final RowGate _rowGate;
+  final KanaFsrs _fsrs;
+  final SessionScheduler _scheduler;
+  Future<void> Function(ProgressRecord record)? onRecordSaved;
 
   ProgressRecord _record = ProgressRecord.empty();
   Corpus? _corpus;
@@ -27,20 +29,16 @@ class ProgressController extends ChangeNotifier {
 
   ProgressController(
     this._store, {
-    LearningPath? path,
-    LessonAssembler? lessonAssembler,
-  })  : _path = path ?? defaultLearningPath,
-        _queueAssembler = StudyQueueAssembler(path ?? defaultLearningPath),
-        _reviewScheduler = const KanaReviewScheduler(),
-        _lessonAssembler = lessonAssembler ?? LessonAssembler();
+    RowGate? rowGate,
+    KanaFsrs? fsrs,
+    SessionScheduler? scheduler,
+  }) : _rowGate = rowGate ?? RowGate(),
+       _fsrs = fsrs ?? KanaFsrs(),
+       _scheduler = scheduler ?? SessionScheduler(rowGate: rowGate, fsrs: fsrs);
 
   ProgressRecord get record => _record;
-  LearningPath get path => _path;
+  RowGate get rowGate => _rowGate;
   bool get isLoaded => _loaded;
-
-  int get totalKanaCount => KanaRegistry.all.length;
-  int get masteredCount => _record.kana.masteredCount;
-  int get introducedCount => _record.kana.introducedCount;
 
   Future<void> load() async {
     _record = await _store.load();
@@ -60,77 +58,133 @@ class ProgressController extends ChangeNotifier {
     return c;
   }
 
-  List<StudyQueueItem> studyQueue({DateTime? now}) =>
-      _queueAssembler.assemble(progress: _record, now: now ?? DateTime.now());
-
-  Lesson? lessonById(String id) => _path.byId(id);
-
-  AssembledLesson assembleLesson(String lessonId) {
-    final lesson = _path.byId(lessonId);
-    if (lesson == null) {
-      throw ArgumentError('Unknown lesson: $lessonId');
-    }
-    return _lessonAssembler.assemble(
-      lesson: lesson,
-      introducedIds: _record.kana.introducedIds,
-      corpus: corpus,
-    );
-  }
-
-  /// Call when Explanation is shown — marks batch Introduced.
-  Future<void> onExplanationShown(String lessonId) async {
-    final lesson = _path.byId(lessonId);
-    if (lesson == null) return;
-    if (lesson.introducedKanaIds.isEmpty) return;
-    _record = _record.updateKana(
-      _record.kana.markIntroduced(lesson.introducedKanaIds),
-    );
-    await _persist();
-  }
-
-  /// Check passage for a KanaLesson — Mastered batch + seed review.
-  Future<void> onKanaLessonPassed(String lessonId) async {
-    final lesson = _path.byId(lessonId);
-    if (lesson is! KanaLesson) return;
-    final now = DateTime.now();
-    final kana = _record.kana.markMastered(lesson.introducedKanaIds);
-    final reviews = Map<String, KanaReviewItem>.from(_record.reviewItems);
-    for (final id in lesson.introducedKanaIds) {
-      reviews.putIfAbsent(
-        id,
-        () => _reviewScheduler.seed(kanaId: id, now: now),
+  List<PracticeItem> buildSession({DateTime? now, KanaRow? focusRow}) =>
+      _scheduler.buildSession(
+        record: _record,
+        corpus: corpus,
+        now: now,
+        focusRow: focusRow,
       );
+
+  int get dueCount => _scheduler.dueCount(_record);
+  int get weakCount => _scheduler.weakCount(_record);
+
+  bool get phrasesUnlocked =>
+      _rowGate.phrasesUnlocked(stage: _record.stage, cards: _record.fsrsCards);
+
+  KanaRow? get currentRow =>
+      _rowGate.currentRow(stage: _record.stage, cards: _record.fsrsCards);
+
+  (int completed, int total) get rowProgress =>
+      _rowGate.rowProgress(stage: _record.stage, cards: _record.fsrsCards);
+
+  Set<String> get unlockedKanaIds =>
+      _rowGate.unlockedKanaIds(stage: _record.stage, cards: _record.fsrsCards);
+
+  Set<String> unlockedKanaIdsFor(Script script) =>
+      _rowGate.unlockedKanaIdsForScript(
+        stage: _record.stage,
+        script: script,
+        cards: _record.fsrsCards,
+      );
+
+  double retrievabilityFor(String kanaId, {DateTime? now}) {
+    final card = _record.fsrsCards[kanaId];
+    if (card == null) return 0;
+    return _fsrs.retrievability(card, now: now);
+  }
+
+  int masteryPercentFor(String kanaId, {DateTime? now}) =>
+      (retrievabilityFor(kanaId, now: now) * 100).round();
+
+  /// Learner used optional audio during a question — penalize silently.
+  Future<void> recordAudioHint({required List<String> kanaIds}) async {
+    if (kanaIds.isEmpty) return;
+    final now = DateTime.now().toUtc();
+    for (final kanaId in kanaIds) {
+      var card = _fsrs.cardFor(kanaId, _record.fsrsCards, now: now);
+      card = _fsrs.reviewWrong(card, now: now).card;
+      _record = _record.upsertCard(kanaId, card);
     }
-    _record = ProgressRecord(kanaProgress: kana, reviewItems: reviews);
+    _record = _record.appendErrors(kanaIds, now);
+    _record = _rowGate.advanceStageIfReady(_record, now: now);
     await _persist();
   }
 
-  /// Review lesson completed — mark visited.
-  Future<void> onReviewLessonPassed(String lessonId) async {
-    _record = _record.updateKana(
-      _record.kana.markReviewLessonVisited(lessonId),
-    );
-    await _persist();
-  }
-
-  Future<void> onReviewResult({
+  Future<void> recordSingleKanaResult({
     required String kanaId,
     required bool correct,
   }) async {
-    final existing = _record.reviewItems[kanaId];
-    if (existing == null) return;
-    final updated = _reviewScheduler.recordResult(
-      item: existing,
-      correct: correct,
-      now: DateTime.now(),
-    );
-    _record = _record.upsertReview(updated);
+    final now = DateTime.now().toUtc();
+    var card = _fsrs.cardFor(kanaId, _record.fsrsCards, now: now);
+    if (correct) {
+      card = _fsrs.reviewCorrect(card, now: now).card;
+    } else {
+      card = _fsrs.reviewWrong(card, now: now).card;
+      _record = _record.appendErrors([kanaId], now);
+    }
+    _record = _record.upsertCard(kanaId, card);
+    _record = _rowGate.advanceStageIfReady(_record, now: now);
     await _persist();
   }
 
-  String exportProgressJsonPretty() => const JsonEncoder.withIndent('  ').convert(
-        ProgressRecordCodec.toJson(_record),
-      );
+  Future<void> recordScriptContrastResult({
+    required String answerKanaId,
+    required bool correct,
+  }) async {
+    await recordSingleKanaResult(kanaId: answerKanaId, correct: correct);
+  }
+
+  Future<void> recordWordResult({
+    required CorpusWord word,
+    required String submittedKana,
+  }) async {
+    await _recordCarrierResult(carrier: word, submittedKana: submittedKana);
+  }
+
+  Future<void> recordPhraseResult({
+    required CorpusPhrase phrase,
+    required String submittedKana,
+  }) async {
+    await _recordCarrierResult(carrier: phrase, submittedKana: submittedKana);
+  }
+
+  Future<void> _recordCarrierResult({
+    required KanaCarrier carrier,
+    required String submittedKana,
+  }) async {
+    final alignment = CarrierAnswerJudge.align(carrier, submittedKana);
+    final now = DateTime.now().toUtc();
+
+    if (alignment.allCorrect) {
+      for (final kanaId in carrier.kanaIds) {
+        var card = _fsrs.cardFor(kanaId, _record.fsrsCards, now: now);
+        card = _fsrs.reviewCorrect(card, now: now).card;
+        _record = _record.upsertCard(kanaId, card);
+      }
+    } else {
+      final wrong = alignment.wrongKanaIds.toSet();
+      final right = carrier.kanaIds.where((id) => !wrong.contains(id));
+      for (final kanaId in right) {
+        var card = _fsrs.cardFor(kanaId, _record.fsrsCards, now: now);
+        card = _fsrs.reviewCorrect(card, now: now).card;
+        _record = _record.upsertCard(kanaId, card);
+      }
+      for (final kanaId in wrong) {
+        var card = _fsrs.cardFor(kanaId, _record.fsrsCards, now: now);
+        card = _fsrs.reviewWrong(card, now: now).card;
+        _record = _record.upsertCard(kanaId, card);
+      }
+      _record = _record.appendErrors(wrong, now);
+    }
+
+    _record = _rowGate.advanceStageIfReady(_record, now: now);
+    await _persist();
+  }
+
+  String exportProgressJsonPretty() => const JsonEncoder.withIndent(
+    '  ',
+  ).convert(ProgressRecordCodec.toJson(_record));
 
   Future<void> importProgressJson(String json) async {
     final map = ProgressTransfer.validateAndParse(json);
@@ -138,8 +192,17 @@ class ProgressController extends ChangeNotifier {
     await _persist();
   }
 
-  Future<void> _persist() async {
+  Future<void> replaceFromSync(ProgressRecord record) async {
+    _record = record;
+    await _persist(notifySync: false);
+  }
+
+  Future<void> _persist({bool notifySync = true}) async {
     await _store.save(_record);
     notifyListeners();
+    if (notifySync) {
+      final callback = onRecordSaved;
+      if (callback != null) unawaited(callback(_record));
+    }
   }
 }

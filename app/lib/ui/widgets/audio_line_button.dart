@@ -15,12 +15,17 @@ class AudioLineButton extends StatelessWidget {
     return IconButton.filledTonal(
       icon: const Icon(Icons.volume_up),
       tooltip: '播放',
-      onPressed: () {
+      onPressed: () async {
         final settings = context.read<AppSettings>();
-        context.read<LessonAudioPlayer>().playLine(
-              voicePackId: settings.selectedVoicePackId,
-              lineId: lineId,
-            );
+        final played = await context.read<LessonAudioPlayer>().playLine(
+          voicePackId: settings.selectedVoicePackId,
+          lineId: lineId,
+        );
+        if (!played && context.mounted) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text('无法播放音频：$lineId')));
+        }
       },
     );
   }

@@ -1,0 +1,1007 @@
+[
+  {
+    "id": "p-common-hira-aoi-kasa",
+    "kana": "あおいかさです",
+    "romaji": "aoi kasa desu",
+    "meaningZh": "是蓝色的伞",
+    "kanaIds": [
+      "hira-a",
+      "hira-o",
+      "hira-i",
+      "hira-ka",
+      "hira-sa",
+      "hira-de",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "aoikasadesu"
+    ]
+  },
+  {
+    "id": "p-common-hira-densha-ni-norimasu",
+    "kana": "でんしゃにのります",
+    "romaji": "densha ni norimasu",
+    "meaningZh": "坐电车",
+    "kanaIds": [
+      "hira-de",
+      "hira-n",
+      "hira-sha",
+      "hira-ni",
+      "hira-no",
+      "hira-ri",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "denshaninorimasu"
+    ]
+  },
+  {
+    "id": "p-common-hira-denwa-wo-shimasu",
+    "kana": "でんわをします",
+    "romaji": "denwa wo shimasu",
+    "meaningZh": "打电话",
+    "kanaIds": [
+      "hira-de",
+      "hira-n",
+      "hira-wa",
+      "hira-wo",
+      "hira-shi",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "denwaoshimasu"
+    ]
+  },
+  {
+    "id": "p-common-hira-eiga-wo-mimasu",
+    "kana": "えいがをみます",
+    "romaji": "eiga wo mimasu",
+    "meaningZh": "看电影",
+    "kanaIds": [
+      "hira-e",
+      "hira-i",
+      "hira-ga",
+      "hira-wo",
+      "hira-mi",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "eigaomimasu"
+    ]
+  },
+  {
+    "id": "p-common-hira-kouen-de-asobimasu",
+    "kana": "こうえんであそびます",
+    "romaji": "kouen de asobimasu",
+    "meaningZh": "在公园玩",
+    "kanaIds": [
+      "hira-ko",
+      "hira-u",
+      "hira-e",
+      "hira-n",
+      "hira-de",
+      "hira-a",
+      "hira-so",
+      "hira-bi",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "koendeasobimasu",
+      "kouendeasobimasu"
+    ]
+  },
+  {
+    "id": "p-common-hira-kusuri-wo-nomimasu",
+    "kana": "くすりをのみます",
+    "romaji": "kusuri wo nomimasu",
+    "meaningZh": "吃药",
+    "kanaIds": [
+      "hira-ku",
+      "hira-su",
+      "hira-ri",
+      "hira-wo",
+      "hira-no",
+      "hira-mi",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "kusurionomimasu"
+    ]
+  },
+  {
+    "id": "p-common-hira-ongaku-wo-kikimasu",
+    "kana": "おんがくをききます",
+    "romaji": "ongaku wo kikimasu",
+    "meaningZh": "听音乐",
+    "kanaIds": [
+      "hira-o",
+      "hira-n",
+      "hira-ga",
+      "hira-ku",
+      "hira-wo",
+      "hira-ki",
+      "hira-ki",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "ongakuokikimasu"
+    ]
+  },
+  {
+    "id": "p-common-hira-shashin-wo-torimasu",
+    "kana": "しゃしんをとります",
+    "romaji": "shashin wo torimasu",
+    "meaningZh": "拍照片",
+    "kanaIds": [
+      "hira-sha",
+      "hira-shi",
+      "hira-n",
+      "hira-wo",
+      "hira-to",
+      "hira-ri",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "shashinotorimasu"
+    ]
+  },
+  {
+    "id": "p-common-hira-shigoto-ni-ikimasu",
+    "kana": "しごとにいきます",
+    "romaji": "shigoto ni ikimasu",
+    "meaningZh": "去工作",
+    "kanaIds": [
+      "hira-shi",
+      "hira-go",
+      "hira-to",
+      "hira-ni",
+      "hira-i",
+      "hira-ki",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "shigotoniikimasu"
+    ]
+  },
+  {
+    "id": "p-common-hira-tegami-wo-kakimasu",
+    "kana": "てがみをかきます",
+    "romaji": "tegami wo kakimasu",
+    "meaningZh": "写信",
+    "kanaIds": [
+      "hira-te",
+      "hira-ga",
+      "hira-mi",
+      "hira-wo",
+      "hira-ka",
+      "hira-ki",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "tegamiokakimasu"
+    ]
+  },
+  {
+    "id": "p-common-hira-toshokan-ni-ikimasu",
+    "kana": "としょかんにいきます",
+    "romaji": "toshokan ni ikimasu",
+    "meaningZh": "去图书馆",
+    "kanaIds": [
+      "hira-to",
+      "hira-sho",
+      "hira-ka",
+      "hira-n",
+      "hira-ni",
+      "hira-i",
+      "hira-ki",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "toshokanniikimasu"
+    ]
+  },
+  {
+    "id": "p-common-hira-yasumimasu",
+    "kana": "やすみます",
+    "romaji": "yasumimasu",
+    "meaningZh": "休息",
+    "kanaIds": [
+      "hira-ya",
+      "hira-su",
+      "hira-mi",
+      "hira-ma",
+      "hira-su"
+    ]
+  },
+  {
+    "id": "p-common-kata-apaato-ni-sumimasu",
+    "kana": "アパートにすみます",
+    "romaji": "apaato ni sumimasu",
+    "meaningZh": "住在公寓",
+    "kanaIds": [
+      "kata-a",
+      "kata-pa",
+      "kata-choonpu",
+      "kata-to",
+      "hira-ni",
+      "hira-su",
+      "hira-mi",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "apatonisumimasu",
+      "apaatonisumimasu"
+    ]
+  },
+  {
+    "id": "p-common-kata-basu-de-ikimasu",
+    "kana": "バスでいきます",
+    "romaji": "basu de ikimasu",
+    "meaningZh": "坐公交去",
+    "kanaIds": [
+      "kata-ba",
+      "kata-su",
+      "hira-de",
+      "hira-i",
+      "hira-ki",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "basudeikimasu"
+    ]
+  },
+  {
+    "id": "p-common-kata-intaanetto-wo-mimasu",
+    "kana": "インターネットをみます",
+    "romaji": "intaanetto wo mimasu",
+    "meaningZh": "看互联网内容",
+    "kanaIds": [
+      "kata-i",
+      "kata-n",
+      "kata-ta",
+      "kata-choonpu",
+      "kata-ne",
+      "kata-tsu-small",
+      "kata-to",
+      "hira-wo",
+      "hira-mi",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "intanettoomimasu",
+      "intaanettowomimasu"
+    ]
+  },
+  {
+    "id": "p-common-kata-kaado-wo-tsukaimasu",
+    "kana": "カードをつかいます",
+    "romaji": "kaado wo tsukaimasu",
+    "meaningZh": "使用卡片",
+    "kanaIds": [
+      "kata-ka",
+      "kata-choonpu",
+      "kata-do",
+      "hira-wo",
+      "hira-tsu",
+      "hira-ka",
+      "hira-i",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "kadootsukaimasu",
+      "kaadowotsukaimasu"
+    ]
+  },
+  {
+    "id": "p-common-kata-karee-wo-tabemasu",
+    "kana": "カレーをたべます",
+    "romaji": "karee wo tabemasu",
+    "meaningZh": "吃咖喱",
+    "kanaIds": [
+      "kata-ka",
+      "kata-re",
+      "kata-choonpu",
+      "hira-wo",
+      "hira-ta",
+      "hira-be",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "karewotabemasu",
+      "kareeotabemasu"
+    ]
+  },
+  {
+    "id": "p-common-kata-koppu-wo-tsukaimasu",
+    "kana": "コップをつかいます",
+    "romaji": "koppu wo tsukaimasu",
+    "meaningZh": "使用杯子",
+    "kanaIds": [
+      "kata-ko",
+      "kata-tsu-small",
+      "kata-pu",
+      "hira-wo",
+      "hira-tsu",
+      "hira-ka",
+      "hira-i",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "koppuotsukaimasu"
+    ]
+  },
+  {
+    "id": "p-common-kata-menyuu-wo-mimasu",
+    "kana": "メニューをみます",
+    "romaji": "menyuu wo mimasu",
+    "meaningZh": "看菜单",
+    "kanaIds": [
+      "kata-me",
+      "kata-nyu",
+      "kata-choonpu",
+      "hira-wo",
+      "hira-mi",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "menyuomimasu",
+      "menyuuwomimasu"
+    ]
+  },
+  {
+    "id": "p-common-kata-sakkaa-wo-shimasu",
+    "kana": "サッカーをします",
+    "romaji": "sakkaa wo shimasu",
+    "meaningZh": "踢足球",
+    "kanaIds": [
+      "kata-sa",
+      "kata-tsu-small",
+      "kata-ka",
+      "kata-choonpu",
+      "hira-wo",
+      "hira-shi",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "sakkaoshimasu",
+      "sakkaawoshimasu"
+    ]
+  },
+  {
+    "id": "p-common-kata-suupaa-de-kaimasu",
+    "kana": "スーパーでかいます",
+    "romaji": "suupaa de kaimasu",
+    "meaningZh": "在超市买",
+    "kanaIds": [
+      "kata-su",
+      "kata-choonpu",
+      "kata-pa",
+      "kata-choonpu",
+      "hira-de",
+      "hira-ka",
+      "hira-i",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "supadekaimasu",
+      "suupaadekaimasu"
+    ]
+  },
+  {
+    "id": "p-common-kata-takushii-wo-yobimasu",
+    "kana": "タクシーをよびます",
+    "romaji": "takushii wo yobimasu",
+    "meaningZh": "叫出租车",
+    "kanaIds": [
+      "kata-ta",
+      "kata-ku",
+      "kata-shi",
+      "kata-choonpu",
+      "hira-wo",
+      "hira-yo",
+      "hira-bi",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "takushiowoyobimasu",
+      "takushiiwoyobimasu"
+    ]
+  },
+  {
+    "id": "p-common-kata-teeburu-ni-okimasu",
+    "kana": "テーブルにおきます",
+    "romaji": "teeburu ni okimasu",
+    "meaningZh": "放在桌上",
+    "kanaIds": [
+      "kata-te",
+      "kata-choonpu",
+      "kata-bu",
+      "kata-ru",
+      "hira-ni",
+      "hira-o",
+      "hira-ki",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "teburuniokimasu",
+      "teeburuniokimasu"
+    ]
+  },
+  {
+    "id": "p-common-kata-tenisu-wo-shimasu",
+    "kana": "テニスをします",
+    "romaji": "tenisu wo shimasu",
+    "meaningZh": "打网球",
+    "kanaIds": [
+      "kata-te",
+      "kata-ni",
+      "kata-su",
+      "hira-wo",
+      "hira-shi",
+      "hira-ma",
+      "hira-su"
+    ],
+    "acceptedRomaji": [
+      "tenisuoshimasu"
+    ]
+  },
+  {
+    "id": "p-daijoubu",
+    "kana": "だいじょうぶ",
+    "romaji": "daijoubu",
+    "acceptedRomaji": [
+      "daijobu",
+      "daijōbu"
+    ],
+    "meaningZh": "没关系",
+    "kanaIds": [
+      "hira-da",
+      "hira-i",
+      "hira-jo",
+      "hira-u",
+      "hira-bu"
+    ]
+  },
+  {
+    "id": "p-doko",
+    "kana": "どこですか",
+    "romaji": "doko desu ka",
+    "acceptedRomaji": [
+      "dokodesuka"
+    ],
+    "meaningZh": "在哪里？",
+    "kanaIds": [
+      "hira-do",
+      "hira-ko",
+      "hira-de",
+      "hira-su",
+      "hira-ka"
+    ]
+  },
+  {
+    "id": "p-gochisousama",
+    "kana": "ごちそうさまでした",
+    "romaji": "gochisousama deshita",
+    "acceptedRomaji": [
+      "gochisousamadeshita"
+    ],
+    "meaningZh": "谢谢款待",
+    "kanaIds": [
+      "hira-go",
+      "hira-chi",
+      "hira-so",
+      "hira-u",
+      "hira-sa",
+      "hira-ma",
+      "hira-de",
+      "hira-shi",
+      "hira-ta"
+    ]
+  },
+  {
+    "id": "p-hira-asa-gohan",
+    "kana": "あさごはんをたべます",
+    "romaji": "asa gohan wo tabemasu",
+    "meaningZh": "早上吃早饭",
+    "kanaIds": [
+      "hira-a",
+      "hira-sa",
+      "hira-go",
+      "hira-ha",
+      "hira-n",
+      "hira-wo",
+      "hira-ta",
+      "hira-be",
+      "hira-ma",
+      "hira-su"
+    ]
+  },
+  {
+    "id": "p-hira-benkyou-shiyou",
+    "kana": "べんきょうしよう",
+    "romaji": "benkyou shiyou",
+    "meaningZh": "来学习吧",
+    "kanaIds": [
+      "hira-be",
+      "hira-n",
+      "hira-kyo",
+      "hira-u",
+      "hira-shi",
+      "hira-yo",
+      "hira-u"
+    ]
+  },
+  {
+    "id": "p-hira-chotto-matte",
+    "kana": "ちょっとまつて",
+    "romaji": "chotto matte",
+    "meaningZh": "请稍等",
+    "kanaIds": [
+      "hira-cho",
+      "hira-tsu-small",
+      "hira-to",
+      "hira-ma",
+      "hira-tsu",
+      "hira-te"
+    ]
+  },
+  {
+    "id": "p-hira-dyuetto-wo-utau",
+    "kana": "づえっとをうたう",
+    "romaji": "dyuetto wo utau",
+    "meaningZh": "唱二重唱",
+    "kanaIds": [
+      "hira-du",
+      "hira-e",
+      "hira-tsu-small",
+      "hira-to",
+      "hira-wo",
+      "hira-u",
+      "hira-ta",
+      "hira-u"
+    ]
+  },
+  {
+    "id": "p-hira-fooku-to-naifu",
+    "kana": "ふぉおくとないふ",
+    "romaji": "fooku to naifu",
+    "meaningZh": "叉子和刀",
+    "kanaIds": [
+      "hira-fo",
+      "hira-o",
+      "hira-ku",
+      "hira-to",
+      "hira-na",
+      "hira-i",
+      "hira-fu"
+    ]
+  },
+  {
+    "id": "p-hira-jitensha-de-iku",
+    "kana": "じてんしゃでいく",
+    "romaji": "jitensha de iku",
+    "meaningZh": "骑自行车去",
+    "kanaIds": [
+      "hira-ji",
+      "hira-te",
+      "hira-n",
+      "hira-sha",
+      "hira-de",
+      "hira-i",
+      "hira-ku"
+    ]
+  },
+  {
+    "id": "p-hira-kyou-wa-hare",
+    "kana": "きょうわはれです",
+    "romaji": "kyou wa hare desu",
+    "meaningZh": "今天是晴天",
+    "kanaIds": [
+      "hira-kyo",
+      "hira-u",
+      "hira-wa",
+      "hira-ha",
+      "hira-re",
+      "hira-de",
+      "hira-su"
+    ]
+  },
+  {
+    "id": "p-hira-myaku-ga-hayai",
+    "kana": "みゃくがはやい",
+    "romaji": "myaku ga hayai",
+    "meaningZh": "脉搏很快",
+    "kanaIds": [
+      "hira-mya",
+      "hira-ku",
+      "hira-ga",
+      "hira-ha",
+      "hira-ya",
+      "hira-i"
+    ]
+  },
+  {
+    "id": "p-hira-pyonpyon-haneru",
+    "kana": "ぴょんぴょんはねる",
+    "romaji": "pyonpyon haneru",
+    "meaningZh": "蹦蹦跳跳",
+    "kanaIds": [
+      "hira-pyo",
+      "hira-n",
+      "hira-pyo",
+      "hira-n",
+      "hira-ha",
+      "hira-ne",
+      "hira-ru"
+    ]
+  },
+  {
+    "id": "p-hira-ryokou-ni-iku",
+    "kana": "りょこうにいく",
+    "romaji": "ryokou ni iku",
+    "meaningZh": "去旅行",
+    "kanaIds": [
+      "hira-ryo",
+      "hira-ko",
+      "hira-u",
+      "hira-ni",
+      "hira-i",
+      "hira-ku"
+    ]
+  },
+  {
+    "id": "p-ikura",
+    "kana": "いくらですか",
+    "romaji": "ikura desu ka",
+    "acceptedRomaji": [
+      "ikuradesuka"
+    ],
+    "meaningZh": "多少钱？",
+    "kanaIds": [
+      "hira-i",
+      "hira-ku",
+      "hira-ra",
+      "hira-de",
+      "hira-su",
+      "hira-ka"
+    ]
+  },
+  {
+    "id": "p-itadakimasu",
+    "kana": "いただきます",
+    "romaji": "itadakimasu",
+    "meaningZh": "我开动了",
+    "kanaIds": [
+      "hira-i",
+      "hira-ta",
+      "hira-da",
+      "hira-ki",
+      "hira-ma",
+      "hira-su"
+    ]
+  },
+  {
+    "id": "p-kata-aisu-ga-suki",
+    "kana": "アイスがすき",
+    "romaji": "aisu ga suki",
+    "meaningZh": "喜欢冰淇淋",
+    "kanaIds": [
+      "kata-a",
+      "kata-i",
+      "kata-su",
+      "hira-ga",
+      "hira-su",
+      "hira-ki"
+    ]
+  },
+  {
+    "id": "p-kata-dyuo-no-ensou",
+    "kana": "ヅオのえんそう",
+    "romaji": "dyuo no ensou",
+    "meaningZh": "二重奏演奏",
+    "kanaIds": [
+      "kata-du",
+      "kata-o",
+      "hira-no",
+      "hira-e",
+      "hira-n",
+      "hira-so",
+      "hira-u"
+    ]
+  },
+  {
+    "id": "p-kata-eakon-ga-tsuyoi",
+    "kana": "エアコンがつよい",
+    "romaji": "eakon ga tsuyoi",
+    "meaningZh": "空调很强",
+    "kanaIds": [
+      "kata-e",
+      "kata-a",
+      "kata-ko",
+      "kata-n",
+      "hira-ga",
+      "hira-tsu",
+      "hira-yo",
+      "hira-i"
+    ]
+  },
+  {
+    "id": "p-kata-fairu-wo-miseru",
+    "kana": "ファイルをみせる",
+    "romaji": "fairu wo miseru",
+    "meaningZh": "给你看文件",
+    "kanaIds": [
+      "kata-fa",
+      "kata-i",
+      "kata-ru",
+      "hira-wo",
+      "hira-mi",
+      "hira-se",
+      "hira-ru"
+    ]
+  },
+  {
+    "id": "p-kata-gitaa-wo-hiku",
+    "kana": "ギタアをひく",
+    "romaji": "gitaa wo hiku",
+    "meaningZh": "弹吉他",
+    "kanaIds": [
+      "kata-gi",
+      "kata-ta",
+      "kata-a",
+      "hira-wo",
+      "hira-hi",
+      "hira-ku"
+    ]
+  },
+  {
+    "id": "p-kata-konpyuutaa-wo-tsukau",
+    "kana": "コンピュウタアをつかう",
+    "romaji": "konpyuutaa wo tsukau",
+    "meaningZh": "使用电脑",
+    "kanaIds": [
+      "kata-ko",
+      "kata-n",
+      "kata-pyu",
+      "kata-u",
+      "kata-ta",
+      "kata-a",
+      "hira-wo",
+      "hira-tsu",
+      "hira-ka",
+      "hira-u"
+    ]
+  },
+  {
+    "id": "p-konnbanwa",
+    "kana": "こんばんは",
+    "romaji": "konbanwa",
+    "meaningZh": "晚上好",
+    "kanaIds": [
+      "hira-ko",
+      "hira-n",
+      "hira-ba",
+      "hira-n",
+      "hira-ha"
+    ]
+  },
+  {
+    "id": "p-koohii-kudasai",
+    "kana": "コーヒーをください",
+    "romaji": "koohii wo kudasai",
+    "acceptedRomaji": [
+      "kohiokudasai",
+      "koohiiokudasai",
+      "koohii wo kudasai"
+    ],
+    "meaningZh": "请给我咖啡",
+    "kanaIds": [
+      "kata-ko",
+      "kata-choonpu",
+      "kata-hi",
+      "kata-choonpu",
+      "hira-wo",
+      "hira-ku",
+      "hira-da",
+      "hira-sa",
+      "hira-i"
+    ]
+  },
+  {
+    "id": "p-mix-kamera-de-shashin",
+    "kana": "カメラでしゃしん",
+    "romaji": "kamera de shashin",
+    "meaningZh": "用相机拍照",
+    "kanaIds": [
+      "kata-ka",
+      "kata-me",
+      "kata-ra",
+      "hira-de",
+      "hira-sha",
+      "hira-shi",
+      "hira-n"
+    ]
+  },
+  {
+    "id": "p-mix-rajio-de-nyuusu",
+    "kana": "ラジオでニュウス",
+    "romaji": "rajio de nyuusu",
+    "meaningZh": "用收音机听新闻",
+    "kanaIds": [
+      "kata-ra",
+      "kata-ji",
+      "kata-o",
+      "hira-de",
+      "kata-nyu",
+      "kata-u",
+      "kata-su"
+    ]
+  },
+  {
+    "id": "p-mix-shoppu-de-kaimono",
+    "kana": "ショップでかいもの",
+    "romaji": "shoppu de kaimono",
+    "meaningZh": "在商店买东西",
+    "kanaIds": [
+      "kata-sho",
+      "kata-tsu-small",
+      "kata-pu",
+      "hira-de",
+      "hira-ka",
+      "hira-i",
+      "hira-mo",
+      "hira-no"
+    ]
+  },
+  {
+    "id": "p-mix-zasshi-to-hon",
+    "kana": "ザッシとほん",
+    "romaji": "zasshi to hon",
+    "meaningZh": "杂志和书",
+    "kanaIds": [
+      "kata-za",
+      "kata-tsu-small",
+      "kata-shi",
+      "hira-to",
+      "hira-ho",
+      "hira-n"
+    ]
+  },
+  {
+    "id": "p-namae",
+    "kana": "なまえは",
+    "romaji": "namae wa",
+    "meaningZh": "名字是…",
+    "kanaIds": [
+      "hira-na",
+      "hira-ma",
+      "hira-e",
+      "hira-ha"
+    ]
+  },
+  {
+    "id": "p-ohayou",
+    "kana": "おはよう",
+    "romaji": "ohayou",
+    "acceptedRomaji": [
+      "ohayo"
+    ],
+    "meaningZh": "早上好",
+    "kanaIds": [
+      "hira-o",
+      "hira-ha",
+      "hira-yo",
+      "hira-u"
+    ]
+  },
+  {
+    "id": "p-onegaishimasu",
+    "kana": "おねがいします",
+    "romaji": "onegaishimasu",
+    "meaningZh": "请多关照",
+    "kanaIds": [
+      "hira-o",
+      "hira-ne",
+      "hira-ga",
+      "hira-i",
+      "hira-shi",
+      "hira-ma",
+      "hira-su"
+    ]
+  },
+  {
+    "id": "p-pan-kudasai",
+    "kana": "パンをください",
+    "romaji": "pan wo kudasai",
+    "acceptedRomaji": [
+      "panokudasai",
+      "pan wo kudasai"
+    ],
+    "meaningZh": "请给我面包",
+    "kanaIds": [
+      "kata-pa",
+      "kata-n",
+      "hira-wo",
+      "hira-ku",
+      "hira-da",
+      "hira-sa",
+      "hira-i"
+    ]
+  },
+  {
+    "id": "p-sayounara",
+    "kana": "さようなら",
+    "romaji": "sayounara",
+    "acceptedRomaji": [
+      "sayonara"
+    ],
+    "meaningZh": "再见",
+    "kanaIds": [
+      "hira-sa",
+      "hira-yo",
+      "hira-u",
+      "hira-na",
+      "hira-ra"
+    ]
+  },
+  {
+    "id": "p-sumimasen",
+    "kana": "すみません",
+    "romaji": "sumimasen",
+    "meaningZh": "对不起 / 劳驾",
+    "kanaIds": [
+      "hira-su",
+      "hira-mi",
+      "hira-ma",
+      "hira-se",
+      "hira-n"
+    ]
+  },
+  {
+    "id": "p-wakarimashita",
+    "kana": "わかりました",
+    "romaji": "wakarimashita",
+    "meaningZh": "明白了",
+    "kanaIds": [
+      "hira-wa",
+      "hira-ka",
+      "hira-ri",
+      "hira-ma",
+      "hira-shi",
+      "hira-ta"
+    ]
+  },
+  {
+    "id": "p-yoroshiku",
+    "kana": "よろしく",
+    "romaji": "yoroshiku",
+    "meaningZh": "请多指教",
+    "kanaIds": [
+      "hira-yo",
+      "hira-ro",
+      "hira-shi",
+      "hira-ku"
+    ]
+  }
+]

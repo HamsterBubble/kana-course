@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate bundled voice pack MP3s from Content bundle spoken lines.
+"""Generate bundled voice pack MP3s from spoken_lines.json.
 
 Calls a local VOICEVOX Engine (Docker on the developer machine):
   POST /audio_query  -> POST /synthesis (WAV)
@@ -24,8 +24,11 @@ from pathlib import Path
 import requests
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-LESSONS_DIR = REPO_ROOT / "app" / "assets" / "lessons"
+SPOKEN_LINES = REPO_ROOT / "app" / "assets" / "corpus" / "spoken_lines.json"
 AUDIO_ROOT = REPO_ROOT / "app" / "assets" / "audio"
+
+# VOICEVOX default volumeScale is 1.0; bundled assets are boosted for practice playback.
+DEFAULT_VOLUME_SCALE = 1.5
 
 VOICE_PACKS: dict[str, dict[str, object]] = {
     "shikoku_metan_normal": {
@@ -38,32 +41,14 @@ VOICE_PACKS: dict[str, dict[str, object]] = {
 
 
 def load_spoken_lines() -> dict[str, str]:
-    """Collect lineId -> Japanese text from all lessons in index.json."""
-    index_path = LESSONS_DIR / "index.json"
-    index = json.loads(index_path.read_text(encoding="utf-8"))
-
-    lines: dict[str, str] = {}
-    for entry in index.get("lessons", []):
-        rel_path = entry.get("path", "")
-        lesson_file = REPO_ROOT / "app" / rel_path
-        if not lesson_file.exists():
-            raise FileNotFoundError(f"Lesson file not found: {lesson_file}")
-
-        lesson = json.loads(lesson_file.read_text(encoding="utf-8"))
-        spoken = lesson.get("spokenLines", {})
-        if not isinstance(spoken, dict):
-            raise ValueError(f"{lesson_file}: spokenLines must be an object")
-
-        for line_id, text in spoken.items():
-            text = str(text)
-            if line_id in lines and lines[line_id] != text:
-                raise ValueError(
-                    f"Conflicting text for {line_id}: "
-                    f"{lines[line_id]!r} vs {text!r}"
-                )
-            lines[line_id] = text
-
-    return dict(sorted(lines.items()))
+    if not SPOKEN_LINES.exists():
+        raise FileNotFoundError(
+            f"{SPOKEN_LINES} not found. Run: python tool/build_spoken_lines.py"
+        )
+    data = json.loads(SPOKEN_LINES.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"{SPOKEN_LINES}: expected JSON object")
+    return {str(k): str(v) for k, v in data.items()}
 
 
 def resolve_speaker_id(
@@ -98,7 +83,13 @@ def resolve_speaker_id(
     return fallback
 
 
-def synthesize_wav(base_url: str, speaker_id: int, text: str) -> bytes:
+def synthesize_wav(
+    base_url: str,
+    speaker_id: int,
+    text: str,
+    *,
+    volume_scale: float = DEFAULT_VOLUME_SCALE,
+) -> bytes:
     query_response = requests.post(
         f"{base_url}/audio_query",
         params={"speaker": speaker_id, "text": text},
@@ -106,6 +97,7 @@ def synthesize_wav(base_url: str, speaker_id: int, text: str) -> bytes:
     )
     query_response.raise_for_status()
     query = query_response.json()
+    query["volumeScale"] = volume_scale
 
     synth_response = requests.post(
         f"{base_url}/synthesis",
@@ -120,9 +112,15 @@ def synthesize_wav(base_url: str, speaker_id: int, text: str) -> bytes:
 def wav_to_mp3(wav_bytes: bytes, mp3_path: Path) -> None:
     ffmpeg = shutil.which("ffmpeg")
     if ffmpeg is None:
-        raise RuntimeError(
-            "ffmpeg not found on PATH. Install ffmpeg to convert WAV to MP3."
-        )
+        try:
+            import imageio_ffmpeg
+
+            ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+        except ImportError as exc:
+            raise RuntimeError(
+                "ffmpeg not found on PATH. Install ffmpeg or run "
+                "`pip install -r tool/requirements.txt` to use imageio-ffmpeg."
+            ) from exc
 
     with tempfile.TemporaryDirectory() as tmp:
         wav_path = Path(tmp) / "line.wav"
@@ -138,6 +136,8 @@ def generate_pack(
     *,
     base_url: str,
     force: bool,
+    only_prefix: str | None,
+    volume_scale: float,
 ) -> None:
     if voice_pack_id not in VOICE_PACKS:
         known = ", ".join(sorted(VOICE_PACKS))
@@ -154,28 +154,36 @@ def generate_pack(
         int(config["fallback_speaker_id"]),
     )
     lines = load_spoken_lines()
+    if only_prefix:
+        lines = {k: v for k, v in lines.items() if k.startswith(only_prefix)}
 
     print(
         f"Generating {voice_pack_id} ({config['display_name']}) "
-        f"with speaker={speaker_id}, {len(lines)} line(s)"
+        f"with speaker={speaker_id}, volumeScale={volume_scale}, "
+        f"{len(lines)} line(s)"
     )
 
+    created = 0
+    skipped = 0
     for line_id, text in lines.items():
         mp3_path = out_dir / f"{line_id}.mp3"
         if mp3_path.exists() and not force:
-            print(f"  skip {line_id} (already exists)")
+            skipped += 1
             continue
 
         print(f"  synth {line_id}: {text!r}")
-        wav_bytes = synthesize_wav(base_url, speaker_id, text)
+        wav_bytes = synthesize_wav(
+            base_url, speaker_id, text, volume_scale=volume_scale
+        )
         wav_to_mp3(wav_bytes, mp3_path)
+        created += 1
 
-    print(f"Done. Output: {out_dir}")
+    print(f"Done. Created {created}, skipped {skipped}. Output: {out_dir}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Generate voice pack MP3s from Content bundle spoken lines."
+        description="Generate voice pack MP3s from spoken_lines.json."
     )
     parser.add_argument(
         "--voice-pack",
@@ -193,6 +201,21 @@ def main() -> None:
         help="Regenerate MP3s even when output files already exist",
     )
     parser.add_argument(
+        "--only",
+        metavar="PREFIX",
+        help="Only lines whose id starts with PREFIX (e.g. word-, phrase-)",
+    )
+    parser.add_argument(
+        "--volume",
+        type=float,
+        default=DEFAULT_VOLUME_SCALE,
+        metavar="SCALE",
+        help=(
+            "VOICEVOX volumeScale multiplier "
+            f"(default: {DEFAULT_VOLUME_SCALE})"
+        ),
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="List spoken lines that would be synthesized, then exit",
@@ -201,6 +224,8 @@ def main() -> None:
 
     if args.dry_run:
         for line_id, text in load_spoken_lines().items():
+            if args.only and not line_id.startswith(args.only):
+                continue
             print(f"{line_id}\t{text}")
         return
 
@@ -209,6 +234,8 @@ def main() -> None:
             args.voice_pack,
             base_url=args.base_url.rstrip("/"),
             force=args.force,
+            only_prefix=args.only,
+            volume_scale=args.volume,
         )
     except requests.RequestException as exc:
         raise SystemExit(

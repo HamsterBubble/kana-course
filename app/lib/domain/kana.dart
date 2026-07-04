@@ -68,12 +68,11 @@ class Kana {
   String get otherScriptGlyph =>
       script == Script.hiragana ? katakana : hiragana;
 
-  /// Cross-script counterpart id (hira-a ↔ kata-a). Null for sokuon/choonpu
-  /// pairs that share a glyph across scripts (っ/ッ differ, so they are
-  /// distinct; ー is shared).
+  /// Cross-script counterpart id (hira-a ↔ kata-a).
   String counterpartId() {
-    final prefix = script == Script.hiragana ? 'kata' : 'hira';
-    return '$prefix-$romaji';
+    if (id.startsWith('hira-')) return 'kata-${id.substring(5)}';
+    if (id.startsWith('kata-')) return 'hira-${id.substring(5)}';
+    return id;
   }
 
   @override

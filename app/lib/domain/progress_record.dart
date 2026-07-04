@@ -1,39 +1,62 @@
-import 'kana_progress.dart';
-import 'scheduled_review.dart';
+import 'package:fsrs/fsrs.dart';
 
-/// All persisted Learner state. See CONTEXT.md "Progress record".
+import 'study_stage.dart';
+
+/// Timestamped wrong-kana event for Weak/Stubborn detection.
+class KanaErrorEntry {
+  final String kanaId;
+  final DateTime at;
+
+  const KanaErrorEntry({required this.kanaId, required this.at});
+
+  Map<String, dynamic> toJson() => {
+        'kanaId': kanaId,
+        'at': at.toUtc().toIso8601String(),
+      };
+
+  factory KanaErrorEntry.fromJson(Map<String, dynamic> json) => KanaErrorEntry(
+        kanaId: json['kanaId'] as String,
+        at: DateTime.parse(json['at'] as String),
+      );
+}
+
+/// All persisted Learner state. See CONTEXT.md "Progress record" and ADR-0008.
 class ProgressRecord {
-  final KanaProgress kanaProgress;
-  final Map<String, KanaReviewItem> reviewItems;
+  final StudyStage stage;
+  final Map<String, Card> fsrsCards;
+  final List<KanaErrorEntry> errors;
 
   const ProgressRecord({
-    required this.kanaProgress,
-    this.reviewItems = const {},
+    this.stage = StudyStage.hiragana,
+    this.fsrsCards = const {},
+    this.errors = const [],
   });
 
-  factory ProgressRecord.empty() => ProgressRecord(
-        kanaProgress: KanaProgress.empty(),
-      );
+  factory ProgressRecord.empty() => const ProgressRecord();
 
-  KanaProgress get kana => kanaProgress;
-
-  Map<String, KanaReviewItem> get reviews =>
-      Map<String, KanaReviewItem>.unmodifiable(reviewItems);
-
-  KanaReviewItem? reviewItem(String kanaId) => reviewItems[kanaId];
+  Card? cardFor(String kanaId) => fsrsCards[kanaId];
 
   ProgressRecord copyWith({
-    KanaProgress? kanaProgress,
-    Map<String, KanaReviewItem>? reviewItems,
+    StudyStage? stage,
+    Map<String, Card>? fsrsCards,
+    List<KanaErrorEntry>? errors,
   }) =>
       ProgressRecord(
-        kanaProgress: kanaProgress ?? this.kanaProgress,
-        reviewItems: reviewItems ?? this.reviewItems,
+        stage: stage ?? this.stage,
+        fsrsCards: fsrsCards ?? this.fsrsCards,
+        errors: errors ?? this.errors,
       );
 
-  ProgressRecord updateKana(KanaProgress next) =>
-      copyWith(kanaProgress: next);
+  ProgressRecord upsertCard(String kanaId, Card card) =>
+      copyWith(fsrsCards: {...fsrsCards, kanaId: card});
 
-  ProgressRecord upsertReview(KanaReviewItem item) =>
-      copyWith(reviewItems: {...reviewItems, item.kanaId: item});
+  ProgressRecord appendErrors(Iterable<String> kanaIds, DateTime at) {
+    if (kanaIds.isEmpty) return this;
+    return copyWith(
+      errors: [
+        ...errors,
+        for (final id in kanaIds) KanaErrorEntry(kanaId: id, at: at),
+      ],
+    );
+  }
 }

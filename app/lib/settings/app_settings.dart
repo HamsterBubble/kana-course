@@ -7,7 +7,7 @@ import '../data/settings_store.dart';
 class AppSettings extends ChangeNotifier {
   final SettingsStore _store;
 
-  bool _showRomaji = true;
+  bool _showRomaji = false;
   String _selectedVoicePackId = VoicePackCatalog.defaultPackId;
   var _loaded = false;
 

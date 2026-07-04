@@ -31,7 +31,7 @@ class HiveSettingsStore implements SettingsStore {
     final voiceId = map['selectedVoicePackId'] as String? ??
         VoicePackCatalog.defaultPackId;
     return AppSettingsSnapshot(
-      showRomaji: map['showRomaji'] as bool? ?? true,
+      showRomaji: map['showRomaji'] as bool? ?? false,
       selectedVoicePackId: VoicePackCatalog.isValid(voiceId)
           ? voiceId
           : VoicePackCatalog.defaultPackId,

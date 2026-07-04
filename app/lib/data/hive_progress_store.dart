@@ -21,9 +21,13 @@ class HiveProgressStore implements ProgressStore {
     final raw = _box.get(snapshotKey);
     if (raw == null) return ProgressRecord.empty();
     if (raw is! Map) {
-      throw FormatException('Corrupt progress snapshot in Hive');
+      return ProgressRecord.empty();
     }
-    return ProgressRecordCodec.fromJson(Map<String, dynamic>.from(raw));
+    try {
+      return ProgressRecordCodec.fromJson(Map<String, dynamic>.from(raw));
+    } on FormatException {
+      return ProgressRecord.empty();
+    }
   }
 
   @override

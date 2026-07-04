@@ -1,6 +1,6 @@
 # Japanese Kana Course
 
-A personal workspace for one zero-level Learner to master the Japanese kana — hiragana, katakana, voiced (dakuten/handakuten) and practical yōon combinations — through a Duolingo-style incremental path. Not a multi-user platform — everything serves a single Learner's self-directed study. Delivered as a local Flutter application — see `docs/adr/0001-flutter-local-app.md`.
+A personal workspace for one zero-level Learner to master the Japanese kana — hiragana, katakana, voiced (dakuten/handakuten) and practical yōon combinations — through daily keyboard practice on real vocabulary. Not a multi-user platform — everything serves a single Learner's self-directed study. Delivered as a local Flutter application — see `docs/adr/0001-flutter-local-app.md`.
 
 ## Language
 
@@ -13,7 +13,7 @@ The Learner has no prior Japanese knowledge. All content and progression assume 
 _Avoid_: Beginner (too vague — could mean N5, could mean "some exposure")
 
 **Kana**:
-A single Japanese syllable glyph. The atomic unit of learning in this system. Each kana has a hiragana form, a katakana form, a romaji reading, and belongs to one Sound class.
+A single Japanese syllable glyph. The atomic unit of learning in this system. Each kana has a hiragana form, a katakana form, a romaji reading, and belongs to one Sound class. Sokuon (っ/ッ) and Chōonpu (ー) are tracked as kana for mastery purposes.
 _Avoid_: Character, letter, syllable (syllable conflates multiple kana)
 
 **Sound class**:
@@ -25,7 +25,7 @@ The agreed inventory this system teaches: Seion (46) + Dakuten/Handakuten (25) +
 _Avoid_: Full gojūon, all kana combinations
 
 **Scope**:
-The Sound set plus Sokuon (っ/ッ) and Chōonpu (ー). The full coverage of the course. No kanji, no grammar, no conversation — kana only.
+The Sound set plus Sokuon (っ/ッ) and Chōonpu (ー). No kanji, no grammar, no conversation — kana only.
 _Avoid_: Curriculum, syllabus
 
 **Hiragana**:
@@ -41,162 +41,161 @@ Hiragana or Katakana — the writing system a kana is rendered in. The same Soun
 _Avoid_: Alphabet, writing system (too broad)
 
 **Romaji**:
-Latin-alphabet romanization of a kana's sound, used as a teaching aid and answer key. Always shown with Romaji toggle on; hidden when the Learner turns it off.
+Latin-alphabet romanization of a kana's sound, used as an optional teaching aid. Hidden by default; the Learner may turn it on via Romaji toggle.
 _Avoid_: Latin, romanization, phonetic spelling
 
 **Daily study budget**:
 On a typical day the Learner spends 30–60 minutes studying. Sessions should fit this window — one clear block, not scattered micro-tasks.
 _Avoid_: Study time, learning duration
 
-**Self-contained curriculum**:
-Lessons, words, sentences, and audio live inside this system. The Learner does not need external apps to complete the core study loop.
+**Self-contained practice**:
+Words, phrases, and audio live inside this system. The Learner does not need external apps to complete the core study loop.
 _Avoid_: Integrated learning, all-in-one platform
 
-**Lesson**:
-One unit of study the Learner works through — introduces a small batch of new Kana (4–7), drills them, and checks understanding. A typical session covers one Lesson or a Lesson plus review.
-_Avoid_: Module, unit, chapter
-
 **Study workspace**:
-The Flutter application where the Learner opens Lessons and completes exercises. Production runs locally on Windows (primary) and optionally Android — never on a public server.
+The Flutter application where the Learner practices kana by typing. Production runs locally on Windows (primary) and optionally Android — never on a public server.
 _Avoid_: Website, hosted app
 
 **Dev runtime**:
 The developer runs the same Flutter codebase in Chrome via Flutter Web for day-to-day coding and debugging. Not the Learner's production Study workspace — see `docs/adr/0003-flutter-web-dev-runtime.md`.
 _Avoid_: Dev environment, debug mode, web app
 
-**Explanation**:
-The part of a Lesson that introduces new Kana — each glyph with its romaji, audio, and a few Word examples the Learner reads and listens to.
-_Avoid_: Lecture, tutorial, content block
+**Stage**:
+One of three script phases the Learner progresses through in order: Hiragana → Katakana → Mixed. Within each Stage the Learner completes Row gates and Carrier tiers before advancing to the next Stage.
+_Avoid_: Phase, level, world
 
-**Drill**:
-Interactive practice within a Lesson — recognition, listening discrimination, typing, fill-in-the-blank — before the Learner is tested.
-_Avoid_: Exercise, practice, activity
+**Row gate**:
+A gojūon row (or equivalent sound-class row) within a Stage. Every kana in the row must reach Mastery threshold (R ≥ 85%) before the next row unlocks.
+_Avoid_: Lesson batch, unit, checkpoint
 
-**Check**:
-A short assessment at the end of a Lesson that verifies the Learner understood the new Kana. Failure means the Lesson is not complete.
-_Avoid_: Quiz, test, exam
+**Mastery**:
+Per-kana recall strength expressed as a percentage — the FSRS retrievability R × 100. The Row gate threshold is 85%.
+_Avoid_: Mastered kana, introduced kana, known kana
 
-**Lesson structure**:
-Every Lesson follows Explanation → Drill → Check. No Lesson skips a stage.
-_Avoid_: Lesson flow, lesson format
+**Practice item**:
+One question in a Session — either a single kana (audio prompt → type kana), a Word (Chinese meaning → type kana), or a Phrase (Chinese meaning → type kana). The Learner always types kana via romaji-to-kana composition on a standard keyboard.
+_Avoid_: Drill, exercise, card
 
-**Lesson batch**:
-The 4–7 new Kana a Lesson introduces. Not strictly one row — batches may cut across rows to balance difficulty and example availability (Duolingo pace).
-_Avoid_: Lesson group, kana set
-
-**Introduced kana**:
-A Kana becomes Introduced the moment its Explanation has been shown to the Learner. Only Introduced kana may appear in Word and Sentence examples from that point on.
-_Avoid_: Seen kana, presented kana, learned kana (too strong)
-
-**Mastered kana**:
-A Kana becomes Mastered when the Lesson that introduces it passes its Check. Mastered kana enter Scheduled review. The Lesson's Kana move from Introduced → Mastered as a batch on Check passage.
-_Avoid_: Known kana, passed kana, learned kana (ambiguous with Introduced)
+**Carrier tier**:
+The difficulty layer of Practice items within a Stage: single kana → Word → Phrase. Words unlock row-by-row as Row gates pass; Phrases unlock when 80% of the current Stage's kana reach Mastery threshold.
+_Avoid_: Carrier escalation (legacy lesson term)
 
 **Word**:
-A real Japanese vocabulary item drawn from an open corpus (Jisho / jmnedict / kaishi), shown in kana form only — no kanji ever rendered. The carrier for early-lesson Kana practice. Only Words whose every kana is Introduced are eligible to appear.
+A real Japanese vocabulary item drawn from an open corpus (Jisho / jmnedict / kaishi), shown in kana form only — no kanji ever rendered. Chinese meaning is the primary prompt. Only Words whose every kana is unlocked by Row gates are eligible.
 _Avoid_: Vocabulary entry, term, dictionary item, kanji word
 
-**Sentence**:
-A real Japanese short utterance drawn from the corpus, shown in kana only. The carrier for later-lesson Kana practice once enough kana are Introduced to compose meaningful sentences. Only Sentences whose every kana is Introduced are eligible.
-_Avoid_: Example sentence, phrase (too loose), example
+**Phrase**:
+A real Japanese short utterance drawn from the corpus, shown in kana only. Unlocks at Carrier tier three within a Stage. Same eligibility rules as Word.
+_Avoid_: Example sentence, example
 
-**Carrier**:
-Either a Word or a Sentence — the kana-bearing material used in Drill, Check, and review items. The system escalates from Word carriers to Sentence carriers as the Learner progresses.
-_Avoid_: Example, exercise content
-
-**Carrier escalation**:
-The rule that early Lessons use Word carriers (because few kana are Introduced) and later Lessons add Sentence carriers (once enough kana permit). Carriers are always real corpus items, never synthetic.
-_Avoid_: Difficulty progression, content ramp
+**Session**:
+The ordered list of Practice items the Continue action delivers. Built by the Session scheduler: due Scheduled review first, then Weak kana, then new kana and Carrier items.
+_Avoid_: Study queue, daily plan, lesson
 
 **Scheduled review**:
-The system automatically resurfaces kana the Learner is at risk of forgetting, based on recall performance. Runs daily alongside new Lessons. Tracked per-Kana, not per-Lesson.
-_Avoid_: SRS, spaced repetition, flashcards
+FSRS-driven resurfacing of kana the Learner is at risk of forgetting. Tracked per kana with stability, difficulty, and due date. See ADR-0008.
+_Avoid_: Leitner box, SRS (as product term)
 
-**Review Lesson**:
-A Lesson whose sole job is consolidating kana from several prior Lessons. Introduces no new kana.
-_Avoid_: Review module, recap session
+**Weak kana**:
+A kana with R < 70% or at least three wrong recalls in the past seven days. The Session scheduler overweight these in practice.
+_Avoid_: Leech, problem card
 
-**Learning path**:
-The ordered sequence of all Lessons covering the Scope. The Learner progresses strictly linearly — no skipping ahead.
-_Avoid_: Curriculum, course outline, syllabus
+**Stubborn kana**:
+A kana with at least five wrong recalls in the past seven days. Receives extra practice weight; eligible for AI practice composition when enabled.
+_Avoid_: Leech card
 
-**Progress gate**:
-A Lesson that stays locked until the Learner passes the preceding Lesson's Check.
-_Avoid_: Prerequisite, unlock condition
+**Session scheduler**:
+Pure function that assembles a Session from Progress record, Corpus, and current Stage/Row gate state. Priority: due review → Weak kana → new kana → Carrier items.
+_Avoid_: Study queue assembler
 
-**Explanation language**:
-All Explanations are written in Chinese. Japanese appears in Carriers, Drills, and Checks — not in teaching prose.
-_Avoid_: Instruction locale
+**Continue**:
+The primary action when opening the Study workspace. One tap starts a Session assembled by the Session scheduler.
+_Avoid_: Start, resume
+
+**AI practice**:
+An optional, user-initiated mini-Session composed from Corpus entries matching the Learner's focus (weak kana, a Row gate, or a free-text filter). AI selects and orders existing Corpus items — it never authors new Japanese text. Requires network and a configured API key. See ADR-0009.
+_Avoid_: AI lesson, generated content
+
+**Kana heatmap**:
+The fifty-kana chart on the home screen. Each cell is colored by Mastery percentage (FSRS R).
+_Avoid_: Progress map (legacy introduced/mastered colors)
+
+**Per-kana error log**:
+Wrong kana ids recorded on every incorrect answer, with timestamps. Used for Weak kana and Stubborn kana detection and for FSRS Again ratings.
+_Avoid_: Missed item (legacy Check term)
+
+**Word alignment**:
+When a Word or Phrase answer is wrong, the system compares the submitted kana to the expected kana character-by-character, marks wrong positions in red, and records errors only for the mis-typed kana ids. The Learner must re-type the full answer until correct before advancing.
+_Avoid_: Partial credit
 
 **UI language**:
 All app chrome — buttons, labels, settings, error messages — is written in Chinese.
 _Avoid_: Localization, i18n
 
 **Progress record**:
-All persisted state about the Learner — Introduced kana set, Mastered kana set, Scheduled review queues, completed Lessons, current position on the Learning path. Stored in a local database on the Learner's device.
+All persisted state about the Learner — per-kana FSRS cards, per-kana error log, current Stage, schema version. Stored in a local database on the Learner's device. No migration from the legacy lesson-based schema — a version mismatch resets progress.
 _Avoid_: User data, save file, progress data, localStorage
 
+**Progress sync**:
+Keeping the local Progress record and the remote Project Progress Slot's current Progress Snapshot aligned when network access and credentials are available.
+_Avoid_: Cloud save, user sync, account sync
+
+**Sync conflict**:
+The local Progress record and the remote Progress Snapshot have both changed since the last successful Progress sync.
+_Avoid_: Sync error, merge conflict, version mismatch
+
 **Progress transfer**:
-Exporting the Progress record to a portable file and importing it on another device via the OS file picker. The only cross-device sync mechanism.
+Manually exporting the Progress record to a portable file and importing it via the OS file picker as a fallback path.
 _Avoid_: Backup, sync, cloud save
 
 **Romaji toggle**:
-A Learner-controlled setting to show or hide romanization alongside Japanese text. Default on during early Lessons; the Learner turns it off when ready.
+A Learner-controlled setting to show or hide romanization alongside Japanese text. Default off.
 _Avoid_: Furigana, phonetic hint, reading aid
 
-**Check passage**:
-Clearing a Lesson's Check — requires at least 80% correct AND retrying every Missed item until correct. Only then does the Lesson's Kana become Mastered and the Progress gate open.
-_Avoid_: Passing grade, lesson completion, quiz pass
-
-**Missed item**:
-An answer the Learner got wrong during a Check. Must be retried until correct before Check passage is granted.
-_Avoid_: Wrong answer, incorrect response
-
-**Continue**:
-The primary action when opening the Study workspace. One tap starts the Learner's session — the system queues Scheduled review first, then the next Lesson on the Learning path.
-_Avoid_: Start, resume, dashboard CTA
-
-**Study queue**:
-The ordered list of work the Continue action delivers — Scheduled review items, then the next unlocked Lesson, then any due Review Lesson.
-_Avoid_: Daily plan, todo list, session agenda
-
 **Corpus**:
-The bundled, build-time-frozen dataset of Words and Sentences (kana form, romaji, source, JLPT tag) from which Carriers are drawn at runtime. Shipped as a read-only Content bundle; never fetched live.
+The bundled, build-time-frozen dataset of Words and Phrases (kana form, romaji, Chinese meaning, source, JLPT tag) from which Practice items are drawn at runtime. Shipped as a read-only Content bundle; never fetched live.
 _Avoid_: Word bank, dictionary, dataset, scraped data
 
 **Content bundle**:
-Lesson definitions and the Corpus, shipped as structured data bundled in the app (JSON under assets). Separate from the Progress record — content is read-only at runtime.
+The Corpus and kana audio metadata, shipped as structured data bundled in the app (JSON under assets). Separate from the Progress record — content is read-only at runtime.
 _Avoid_: Course data, lesson files, CMS
 
-**Lesson audio**:
-Pre-generated audio files bundled as Flutter assets, produced at build time via VOICEVOX on the developer machine. Played at runtime — no live synthesis on the Learner's device.
+**Kana audio**:
+Pre-generated audio files bundled as Flutter assets, produced at build time via VOICEVOX on the developer machine. One file per kana (`kana-{id}.mp3`). Played at runtime — no live synthesis on the Learner's device.
 _Avoid_: TTS, speech synthesis, streaming audio
 
+**Word audio**:
+Pre-generated audio for Corpus Words, bundled the same way as Kana audio. Word Practice items play Word audio when available; until Word audio is bundled, Word items use Chinese meaning only as the prompt.
+_Avoid_: TTS
+
 **Voice pack**:
-The complete set of Lesson audio files for one VOICEVOX speaker and style. Voice selection switches which voice pack is played. See `docs/adr/0002-voice-pack-assets.md`.
+The complete set of bundled audio files for one VOICEVOX speaker and style. Voice selection switches which voice pack is played. See `docs/adr/0002-voice-pack-assets.md`.
 _Avoid_: Voice profile, speaker preset, audio set
 
 **Voice selection**:
-A Learner-controlled setting to choose which voice pack reads Lesson audio. Default is 四国めたん ノーマル; the Learner may switch to any voice pack bundled in the app.
+A Learner-controlled setting to choose which voice pack reads audio. Default is 四国めたん ノーマル.
 _Avoid_: Speaker picker, voice setting, narrator
 
 **Progress display**:
-Shows current position on the Learning path, Introduced/Mastered kana counts, and Scheduled review completion only. No streaks, XP, badges, or other gamification.
+Shows current Stage, Row gate progress, due Scheduled review count, Weak kana count, and the Kana heatmap. No streaks, XP, badges, or other gamification.
 _Avoid_: Dashboard, stats, achievements
 
 **Local-only deployment**:
-The Flutter app runs entirely on the Learner's device — never deployed to a public server. Content bundle, voice packs, and Progress record all live locally. Fully offline-capable.
+The Flutter app runs entirely on the Learner's device — never deployed to a public server. Content bundle, voice packs, and Progress record all live locally. Core practice is fully offline; AI practice is the only optional network feature.
 _Avoid_: Self-hosted, on-premise, localhost
 
 **Kanji deferral**:
-Kanji is not taught in this system at all. The system is a kana-only workspace. Words shown are always rendered in kana; any kanji in the source Corpus entry is stripped at build time.
+Kanji is not taught in this system at all. Words shown are always rendered in kana; any kanji in the source Corpus entry is stripped at build time.
 _Avoid_: Delayed kanji, no kanji phase, kanji hidden
 
 ## Out of scope (removed from prior model)
 
-The following concepts from the prior "general Japanese" model are no longer part of this product and must not be reintroduced without a new design conversation:
+The following concepts are no longer part of this product and must not be reintroduced without a new design conversation:
 
+- Lesson, Explanation, Drill, Check, Lesson structure, Learning path, Progress gate
+- Introduced kana, Mastered kana (binary lifecycle) — replaced by per-kana Mastery (FSRS R)
+- Review Lesson, Study queue (legacy shapes)
 - Conversation ability, Content comprehension, Foundation phase
 - Grammar Lessons, Pronunciation drills
 - Incidental kanji (there is no kanji at all)
-- Hiragana milestone as a "phase" (the whole course is the kana milestone)
+- Leitner-box Scheduled review — replaced by FSRS (ADR-0008)

@@ -1,8 +1,11 @@
 # Audio credits
 
-Lesson audio in this app is pre-generated from the Content bundle `spokenLines`
+Practice audio is pre-generated from `app/assets/corpus/spoken_lines.json`
 using [VOICEVOX](https://voicevox.hiroshiba.jp/) at build time. The Learner app
 does not call VOICEVOX at runtime.
+
+Regenerate the manifest with `python tool/build_spoken_lines.py`, then MP3s with
+`python tool/generate_voice_pack.py` (see `tool/README.md`).
 
 ## 四国めたん ノーマル (`shikoku_metan_normal`)
 

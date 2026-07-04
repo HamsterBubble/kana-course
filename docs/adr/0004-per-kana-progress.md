@@ -1,5 +1,7 @@
 # Per-kana progress tracking, not per-lesson
 
+> **Superseded** for mastery scheduling by ADR-0008 (FSRS). Row-gate eligibility replaces the Introduced set for Carrier selection; see ADR-0007.
+
 The Progress record tracks Introduced and Mastered sets of individual Kana, not completed Lessons. A Lesson is the Learner's experience unit, but the unit of progress is the Kana: when a Lesson's Check passes, its batch of Kana moves from Introduced to Mastered as a group, and each enters Scheduled review independently. The Study queue, Carrier eligibility (which Words and Sentences may appear), and the Progress gate all key off Kana state, never off "completed lesson ids."
 
 **Considered options:** keep per-lesson tracking with kana as side data (rejected — the system cannot answer "which kana can I use in this sentence" cleanly without per-kana state); hybrid with both layers (rejected — two sources of truth, sync bugs); per-kana only with no lesson concept (rejected — Learner experience needs the Lesson shape for pacing).

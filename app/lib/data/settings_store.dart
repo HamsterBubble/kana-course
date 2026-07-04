@@ -10,7 +10,7 @@ class AppSettingsSnapshot {
   final String selectedVoicePackId;
 
   const AppSettingsSnapshot({
-    this.showRomaji = true,
+    this.showRomaji = false,
     required this.selectedVoicePackId,
   });
 }

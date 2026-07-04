@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../application/progress_controller.dart';
+import '../../application/progress_sync_controller.dart';
 import '../../audio/voice_pack.dart';
 import '../../data/progress_transfer.dart';
 import '../../settings/app_settings.dart';
@@ -34,9 +35,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
         bytes: bytes,
       );
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('进度已导出')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('进度已导出')));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -62,22 +63,36 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
       await progress.importProgressJson(json);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('进度已恢复')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('进度已恢复')));
     } on ProgressTransferException catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.message)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(e.message)));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
 
+  Future<void> _syncProgress() async {
+    await context.read<ProgressSyncController>().sync();
+  }
+
+  Future<void> _useLocalProgress() async {
+    await context.read<ProgressSyncController>().useLocalForConflict();
+  }
+
+  Future<void> _useRemoteProgress() async {
+    await context.read<ProgressSyncController>().useRemoteForConflict();
+  }
+
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<AppSettings>();
+    final sync = context.watch<ProgressSyncController>();
+    final syncBusy = sync.isSyncing;
 
     return Scaffold(
       appBar: AppBar(title: const Text('设置')),
@@ -105,6 +120,47 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ? null
                   : () => settings.setSelectedVoicePackId(pack.id),
             ),
+          const Divider(),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+            child: Text('进度同步', style: Theme.of(context).textTheme.titleMedium),
+          ),
+          ListTile(
+            leading: Icon(
+              _syncIcon(sync.status),
+              color: _syncColor(context, sync.status),
+            ),
+            title: Text(_syncTitle(sync.status)),
+            subtitle: Text(sync.message ?? _syncSubtitle(sync)),
+            trailing: syncBusy
+                ? const SizedBox.square(
+                    dimension: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : null,
+          ),
+          ListTile(
+            enabled: !_busy && !syncBusy && !sync.hasConflict,
+            leading: const Icon(Icons.sync),
+            title: const Text('立即同步'),
+            onTap: _busy || syncBusy || sync.hasConflict ? null : _syncProgress,
+          ),
+          if (sync.hasConflict) ...[
+            ListTile(
+              enabled: !_busy && !syncBusy,
+              leading: const Icon(Icons.upload),
+              title: const Text('保留本机进度并上传'),
+              subtitle: const Text('服务器进度会被本机进度覆盖'),
+              onTap: _busy || syncBusy ? null : _useLocalProgress,
+            ),
+            ListTile(
+              enabled: !_busy && !syncBusy,
+              leading: const Icon(Icons.cloud_download_outlined),
+              title: const Text('使用服务器进度'),
+              subtitle: const Text('本机进度会被服务器进度覆盖'),
+              onTap: _busy || syncBusy ? null : _useRemoteProgress,
+            ),
+          ],
           const Divider(),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
@@ -139,4 +195,55 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
     );
   }
+}
+
+IconData _syncIcon(ProgressSyncStatus status) {
+  switch (status) {
+    case ProgressSyncStatus.idle:
+      return Icons.cloud_queue;
+    case ProgressSyncStatus.syncing:
+      return Icons.sync;
+    case ProgressSyncStatus.synced:
+      return Icons.cloud_done_outlined;
+    case ProgressSyncStatus.conflict:
+      return Icons.report_problem_outlined;
+    case ProgressSyncStatus.failed:
+      return Icons.cloud_off_outlined;
+  }
+}
+
+Color _syncColor(BuildContext context, ProgressSyncStatus status) {
+  switch (status) {
+    case ProgressSyncStatus.synced:
+      return Theme.of(context).colorScheme.secondary;
+    case ProgressSyncStatus.conflict:
+    case ProgressSyncStatus.failed:
+      return Theme.of(context).colorScheme.error;
+    case ProgressSyncStatus.idle:
+    case ProgressSyncStatus.syncing:
+      return Theme.of(context).colorScheme.primary;
+  }
+}
+
+String _syncTitle(ProgressSyncStatus status) {
+  switch (status) {
+    case ProgressSyncStatus.idle:
+      return '尚未同步';
+    case ProgressSyncStatus.syncing:
+      return '正在同步';
+    case ProgressSyncStatus.synced:
+      return '进度已同步';
+    case ProgressSyncStatus.conflict:
+      return '需要选择进度版本';
+    case ProgressSyncStatus.failed:
+      return '同步失败';
+  }
+}
+
+String _syncSubtitle(ProgressSyncController sync) {
+  final updatedAt = sync.lastSyncedRemoteUpdatedAt;
+  if (updatedAt == null) return '自动保存到服务器，练习不受网络影响';
+  final local = updatedAt.toLocal();
+  final minute = local.minute.toString().padLeft(2, '0');
+  return '服务器时间 ${local.month}/${local.day} ${local.hour}:$minute';
 }
